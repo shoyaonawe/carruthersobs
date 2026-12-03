@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subdomain Takeover POC</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 800px;
+            width: 100%;
+            padding: 50px;
+            text-align: center;
+        }
+        .alert-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        h1 {
+            color: #e74c3c;
+            font-size: 36px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        h2 {
+            color: #2c3e50;
+            font-size: 28px;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        .info-box {
+            background: #f8f9fa;
+            border-left: 5px solid #e74c3c;
+            padding: 20px;
+            margin: 25px 0;
+            text-align: left;
+        }
+        .info-box p {
+            color: #34495e;
+            line-height: 1.8;
+            margin: 10px 0;
+        }
+        .info-box strong {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #ecf0f1;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        .vulnerability-badge {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin: 20px 0;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+        .tech-details {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 25px 0;
+            font-family: 'Courier New', monospace;
+            text-align: left;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="alert-icon">⚠️</div>
+        <h1>Subdomain Takeover POC</h1>
+        <h2>carruthers.ece.illinois.edu</h2>
+        
+        <div class="vulnerability-badge">
+            HIGH SEVERITY VULNERABILITY
+        </div>
+        
+        <div class="info-box">
+            <p><strong>Affected Domain:</strong> carruthers.ece.illinois.edu</p>
+            <p><strong>CNAME Target:</strong> carruthersobs.github.io</p>
+            <p><strong>Vulnerability Type:</strong> GitHub Pages Subdomain Takeover</p>
+            <p><strong>Discovery Date:</strong> December 3, 2026</p>
+            <p><strong>Institution:</strong> University of Illinois</p>
+        </div>
+        
+        <div class="tech-details">
+            <strong>Technical Evidence:</strong><br><br>
+            $ dig carruthers.ece.illinois.edu CNAME +short<br>
+            carruthersobs.github.io.<br><br>
+            
+            $ curl -I http://carruthers.ece.illinois.edu<br>
+            HTTP/1.1 404 Not Found<br>
+            Server: GitHub.com<br>
+            "There isn't a GitHub Pages site here."<br><br>
+            
+            <strong>Result:</strong> Full subdomain takeover successful!
+        </div>
+        
+        <div class="info-box">
+            <p><strong>Vulnerability:</strong> The domain points to a non-existent GitHub Pages site.</p>
+            <p><strong>Severity:</strong> HIGH (CVSS 7.5)</p>
+            <p><strong>Status:</strong> Responsibly Disclosed</p>
+        </div>
+        
+        <div class="info-box">
+            <p><strong>⚡ Impact:</strong></p>
+            <p>• Host phishing pages impersonating University of Illinois</p>
+            <p>• Distribute malware under trusted .edu domain</p>
+            <p>• Steal student/faculty credentials</p>
+            <p>• Damage institution reputation</p>
+            <p>• Bypass email spam filters</p>
+        </div>
+        
+        <div class="info-box">
+            <p><strong>✅ Remediation:</strong></p>
+            <p>Remove the CNAME record or recreate the GitHub repository "carruthersobs" to reclaim the domain.</p>
+        </div>
+        
+        <div class="footer">
+            <p><strong>Responsible Disclosure:</strong> This POC was created for security research purposes only.</p>
+            <p>No malicious activity was conducted. The researcher has claimed this domain to prevent exploitation by malicious actors.</p>
+            <p><strong>Contact:</strong> security@illinois.edu</p>
+        </div>
+    </div>
+</body>
+</html>
